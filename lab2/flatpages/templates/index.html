@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список студентов группы 2251</title>
+    <style>
+    body {
+        background-color: #e0f7fa;  /* светло-голубой фон */
+        font-family: Arial, sans-serif;
+        margin: 20px;
+    }
+    h1 {
+        color: #00695c;  /* тёмно-зелёный */
+    }
+    h4 {
+        color: #00796b;
+        margin-top: 20px;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    th, td {
+        padding: 8px;
+        text-align: left;
+        border: none;
+    }
+    th {
+        background-color: #b2dfdb;  /* светло-бирюзовый */
+    }
+    td {
+        color: #004d40;  /* тёмный цвет для текста ячеек */
+    }
+</style>
+</head>
+<body>
+    <h1>Группа 2251</h1>
+
+    <!-- Первый список – основной состав -->
+    <h4>Основной состав группы</h4>
+
+    <!-- Таблица без границ (border="0" и border:none в CSS) -->
+    <table border="0" cellpadding="5">
+        <thead>
+            <tr>
+                <th>Имя</th>
+                <th>Группа</th>
+                <th>Возраст</th>
+                <th>Средний балл</th>
+                <th>Стипендия</th> <!-- добавленный столбец -->
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Динамические строки из представления -->
+            {% for student in students %}
+            <tr>
+                <td>{{ student.name }}</td>
+                <td>{{ student.group }}</td>
+                <td>{{ student.age }}</td>
+                <td>{{ student.average|floatformat:2 }}</td>
+                <td>
+                    {% if student.average >= 4.5 %}повышенная
+                    {% elif student.average >= 4.0 %}обычная
+                    {% else %}нет
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+
+            <!-- Две дополнительные строки (расширение таблицы) -->
+            <tr>
+                <td>Елена</td>
+                <td>2251</td>
+                <td>20</td>
+                <td>4.8</td>
+                <td>повышенная</td>
+            </tr>
+            <tr>
+                <td>Павел</td>
+                <td>2251</td>
+                <td>23</td>
+                <td>3.9</td>
+                <td>обычная</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Второй список (пример ещё одного заголовка h4) -->
+    <h4>Дополнительная информация</h4>
+    <p>Здесь может быть размещена любая информация, например, о старосте или кураторе.</p>
+</body>
+</html>

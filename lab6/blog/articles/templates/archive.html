@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Все статьи</title>
+    <link rel="stylesheet" href="{% static 'css/article.css' %}">
+</head>
+
+<body class="archive">
+
+<div class="header">
+    <img src="{% static 'img/dj-logo.png' %}" width="100">
+    <h1>Все статьи</h1>
+</div>
+
+<div class="content">
+
+{% for article in articles %}
+<div class="one-post">
+
+    <h2 class="post-title">
+        <a href="{% url 'get_article' article_id=article.id %}">
+            {{ article.title }}
+        </a>
+    </h2>
+
+    <p>{{ article.text|truncatechars:200 }}</p>
+
+</div>
+{% endfor %}
+
+</div>
+
+</body>
+</html>

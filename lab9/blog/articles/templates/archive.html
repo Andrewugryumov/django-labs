@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Все статьи</title>
+    <link rel="stylesheet" href="{% static 'css/article.css' %}">
+</head>
+
+<body class="archive">
+
+    <div class="header">
+        <div class="header-left">
+            <img class="logo" src="{% static 'img/dj-logo.png' %}" alt="logo">
+
+            <div class="project-title">
+                Коллективный блог
+            </div>
+
+            <div class="auth-links">
+                <a href="{% url 'register' %}">Регистрация</a>
+                <a href="{% url 'login' %}">Вход</a>
+            </div>
+        </div>
+
+        <div class="icons-for-parallax">
+            <img class="icon-for-parallax icon-for-parallax-first"
+                 src="{% static 'img/article-icon-for-parallax.png' %}"
+                 alt="icon1">
+
+            <img class="icon-for-parallax icon-for-parallax-second"
+                 src="{% static 'img/article-icon-for-parallax.png' %}"
+                 alt="icon2">
+
+            <img class="icon-for-parallax icon-for-parallax-third"
+                 src="{% static 'img/article-icon-for-parallax.png' %}"
+                 alt="icon3">
+        </div>
+    </div>
+
+    <div class="content">
+        {% for article in articles %}
+            <div class="one-post">
+
+                <div class="post-top-line">
+                    <h2 class="post-title">
+                        <a href="{% url 'get_article' article_id=article.id %}">
+                            {{ article.title }}
+                        </a>
+                    </h2>
+
+                    <button class="fold-button">свернуть</button>
+                </div>
+
+                <div class="article-info">
+                    <div class="article-author">
+                        {{ article.author.username }}
+                    </div>
+
+                    <div class="article-created-date">
+                        {{ article.created_date }}
+                    </div>
+                </div>
+
+                <p class="article-text">
+                    {{ article.text|truncatechars:200 }}
+                </p>
+
+                <div class="one-post-shadow"></div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="{% static 'js/helloworld.js' %}"></script>
+    <script src="{% static 'js/fold-post.js' %}"></script>
+    <script src="{% static 'js/highlight-post.js' %}"></script>
+    <script src="{% static 'js/parallax.js' %}"></script>
+
+</body>
+</html>

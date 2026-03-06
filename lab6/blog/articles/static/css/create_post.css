@@ -1,0 +1,77 @@
+/* Общий стиль страницы */
+
+body.create-post {
+background: linear-gradient(135deg, #4e73df, #1cc88a);
+font-family: Arial, sans-serif;
+margin: 0;
+padding: 0;
+color: #333;
+}
+
+/* Контейнер формы */
+
+.content {
+width: 700px;
+margin: 80px auto;
+background: white;
+padding: 40px;
+border-radius: 10px;
+box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* Заголовок */
+
+.content h1 {
+margin-top: 0;
+color: #2c3e50;
+}
+
+/* Поле названия */
+
+.create-post input[type="text"] {
+width: 100%;
+padding: 12px;
+margin-top: 15px;
+border-radius: 6px;
+border: 1px solid #ccc;
+font-size: 16px;
+}
+
+/* Поле текста */
+
+.create-post textarea {
+width: 100%;
+height: 200px;
+padding: 12px;
+margin-top: 15px;
+border-radius: 6px;
+border: 1px solid #ccc;
+font-size: 16px;
+resize: vertical;
+}
+
+/* Кнопка */
+
+.create-post input[type="submit"] {
+margin-top: 20px;
+padding: 12px 25px;
+background: #4e73df;
+color: white;
+border: none;
+border-radius: 6px;
+font-weight: bold;
+cursor: pointer;
+transition: 0.3s;
+}
+
+.create-post input[type="submit"]:hover {
+background: #2e59d9;
+}
+
+/* Ошибки */
+
+.errors {
+margin-top: 15px;
+color: #e74a3b;
+font-weight: bold;
+}

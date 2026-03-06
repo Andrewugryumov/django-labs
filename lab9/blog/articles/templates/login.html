@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Авторизация</title>
+</head>
+
+<body>
+
+<h1>Вход на сайт</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Войти</button>
+</form>
+
+<div style="color:red;">
+    {{ form.errors }}
+</div>
+
+</body>
+</html>

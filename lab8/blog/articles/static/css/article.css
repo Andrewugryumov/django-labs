@@ -1,0 +1,110 @@
+/* Общие стили */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* ===== Шапка сайта ===== */
+
+.header {
+    background-color: #2c3e50;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.header img {
+    margin-right: 20px;
+}
+
+.header h1 {
+    color: white;
+    margin: 0;
+}
+
+/* ===== Ссылка назад ===== */
+
+.all-posts {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* ===== Контейнер ===== */
+
+.content {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* ===== СТРАНИЦА АРХИВА ===== */
+
+body.archive {
+    background-color: #f4f6f9;
+}
+
+.one-post {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.post-title {
+    margin: 0 0 10px 0;
+}
+
+.post-title a {
+    text-decoration: none;
+    color: #2c3e50;
+}
+
+.post-title a:hover {
+    text-decoration: underline;
+}
+
+/* ===== СТРАНИЦА СТАТЬИ ===== */
+
+body.article {
+    background-color: #ffffff;
+}
+
+.article-info {
+    font-size: 14px;
+    color: gray;
+    margin-bottom: 20px;
+}
+
+.article-author {
+    margin-bottom: 5px;
+}
+
+.article-text {
+    font-size: 18px;
+    line-height: 1.6;
+}
+.one-post.folded .article-author { display: none; }
+.one-post.folded .article-created-date { display: none; }
+.one-post.folded .article-text { display: none; }
+.one-post {
+  position: relative;
+}
+
+.one-post-shadow{
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: black;
+  opacity: 0;
+  z-index: 0;
+}
+
+.one-post > * {
+  position: relative;
+  z-index: 1;
+}
